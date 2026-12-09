@@ -1,4 +1,4 @@
-FROM maven:3.10.2-eclipse-temurin-25 #jdk 25
+FROM maven:3.10.2-eclipse-temurin-25
 WORKDIR /app
 EXPOSE 8080
 COPY /src ./src
