@@ -26,7 +26,7 @@ services:
     environment:
         REDIS_HOST: "redis"
         CATALOGUE_HOST: "catalogue"
-        CATALOGUE_PORT: 8080
+        CATALOGUE_PORT: "8080"
     depends_on:
       - redis
   mysql:
@@ -46,6 +46,27 @@ services:
       DB_PASSWORD: "RoboShop@1"
     depends_on:
       - mysql
+  rabbitmq:
+    image: rabbitmq:3.13
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: roboshop
+      RABBITMQ_DEFAULT_PASS: roboshop123
+  payment:
+    build: ./payment
+    image: payment:1.0.0
+    container_name: payment
+    environment:
+      CART_HOST: "cart"
+      CART_PORT: "8080"
+      USER_HOST: "user"
+      USER_PORT: "8080"
+      AMQP_HOST: "rabbitmq"
+      AMQP_USER: "roboshop"
+      AMQP_PASS: "roboshop123"
+    depends_on:
+      - rabbitmq
+
 # docker network create roboshop
 networks:
   default: # default for all the services in this file
