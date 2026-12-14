@@ -3,8 +3,8 @@ services:
     image: mongodb:1.0.0 # docker build -t mongodb:1.0.0
     build: ./mongodb  #mongodb Dockerfile exists in ./mongodb location-root folder
     container_name: mongodb #--name mongodb
-    #volumes:
-    #  - mongodb-data:/data/db
+    volumes:
+      - mongodb-data:/data/db
   catalogue:
     image: catalogue:1.0.0
     build: ./Catalogue
@@ -14,8 +14,8 @@ services:
   redis:
     image: redis:7.4.12
     container_name: redis
-    #volumes:
-     # - redis-data:/data
+    volumes:
+     - redis-data:/data
   user:
     image: user:1.0.0
     build: ./user
@@ -39,8 +39,8 @@ services:
     image: mysql:1.0.0
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
-    #volumes:
-    #  - mysql-data:/var/lib/mysql
+    volumes:
+     - mysql-data:/var/lib/mysql
   shipping:
     build: ./shipping
     image: shipping:1.0.0
@@ -58,8 +58,8 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
-    #volumes:
-     # - rabbitmq-data:/var/lib/rabbitmq
+    volumes:
+     - rabbitmq-data:/var/lib/rabbitmq
   payment:
     build: ./payment
     image: payment:1.0.0
@@ -96,8 +96,8 @@ networks:
     driver: bridge
 
 #docker volumes
-# volumes:
-#   mongodb-data:
-#   redis-data:
-#   mysql-data:
-#   rabbitmq-data:
+volumes:
+  mongodb-data: # docker volume create mongodb-data
+  redis-data:
+  mysql-data:
+  rabbitmq-data:
