@@ -53,7 +53,7 @@ services:
     depends_on:
       - mysql
   rabbitmq:
-    image: bhavyajoindevops/rabbitmq:3.13
+    image: rabbitmq:3.13
     container_name: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
@@ -76,7 +76,7 @@ services:
       - rabbitmq
   frontend:
     build: ./frontend
-    image: bhavyajoindevops/frontend:1.0.0
+    image: bhavyajoindevops/frontend:1.0.0  # docker build -t bhavyajoindevops/frontend:1.0.0 .
     container_name: frontend
     ports: #-p 80:80
      - "80:80"
