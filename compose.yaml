@@ -4,7 +4,7 @@ services:
     build: ./mongodb  #mongodb Dockerfile exists in ./mongodb location-root folder
     container_name: mongodb #--name mongodb
     volumes:
-      - mongodb_data: /data/db
+      - mongodb-data: /data/db
   catalogue:
     image: catalogue:1.0.0
     build: ./Catalogue
@@ -97,7 +97,7 @@ networks:
 
 #docker volumes
 volumes:
-  mongodb_data:
+  mongodb-data:
   redis:
   mysql:
   rabbitmq:
