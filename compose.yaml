@@ -40,7 +40,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
     volumes:
-      - mysql: /var/lib/mysql
+      - mysql-data: /var/lib/mysql
   shipping:
     build: ./shipping
     image: shipping:1.0.0
@@ -59,7 +59,7 @@ services:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
     volumes:
-      - rabbitmq: /var/lib/rabbitmq
+      - rabbitmq-data: /var/lib/rabbitmq
   payment:
     build: ./payment
     image: payment:1.0.0
@@ -99,5 +99,5 @@ networks:
 volumes:
   mongodb-data:
   redis:
-  mysql:
-  rabbitmq:
+  mysql-data:
+  rabbitmq-data:
