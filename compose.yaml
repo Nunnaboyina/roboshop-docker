@@ -1,12 +1,12 @@
 services:
   mongodb:
-    image: bhavyajoindevops/mongodb:1.0.0 # docker build -t mongodb:1.0.0
+    image: mongodb:1.0.0 # docker build -t mongodb:1.0.0
     build: ./mongodb  #mongodb Dockerfile exists in ./mongodb location-root folder
     container_name: mongodb #--name mongodb
-    volumes:
-      - mongodb-data:/data/db
+    #volumes:
+    #  - mongodb-data:/data/db
   catalogue:
-    image: bhavyajoindevops/catalogue:1.0.0
+    image: catalogue:1.0.0
     build: ./Catalogue
     container_name: catalogue
     depends_on: #list of services it is depending on 
@@ -14,17 +14,17 @@ services:
   redis:
     image: redis:7.4.12
     container_name: redis
-    volumes:
-      - redis-data:/data
+    #volumes:
+     # - redis-data:/data
   user:
-    image: bhavyajoindevops/user:1.0.0
+    image: user:1.0.0
     build: ./user
     container_name: user
     depends_on:
       - redis
       - mongodb
   cart:
-    image: bhavyajoindevops/cart:1.0.0
+    image: cart:1.0.0
     build: ./cart
     container_name: cart
     environment:
@@ -36,14 +36,14 @@ services:
   mysql:
     container_name: mysql
     build: ./mysql
-    image: bhavyajoindevops/mysql:1.0.0
+    image: mysql:1.0.0
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
-    volumes:
-      - mysql-data:/var/lib/mysql
+    #volumes:
+    #  - mysql-data:/var/lib/mysql
   shipping:
     build: ./shipping
-    image: bhavyajoindevops/shipping:1.0.0
+    image: shipping:1.0.0
     container_name: shipping
     environment:
       CART_ENDPOINT: "cart:8080"
@@ -58,11 +58,11 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
-    volumes:
-      - rabbitmq-data:/var/lib/rabbitmq
+    #volumes:
+     # - rabbitmq-data:/var/lib/rabbitmq
   payment:
     build: ./payment
-    image: bhavyajoindevops/payment:1.0.0
+    image: payment:1.0.0
     container_name: payment
     environment:
       CART_HOST: "cart"
@@ -76,7 +76,7 @@ services:
       - rabbitmq
   frontend:
     build: ./frontend
-    image: bhavyajoindevops/frontend:1.0.0  # docker build -t bhavyajoindevops/frontend:1.0.0 .
+    image: frontend:1.0.0  # docker build -t bhavyajoindevops/frontend:1.0.0 .
     container_name: frontend
     ports: #-p 80:80
      - "80:80"
@@ -96,8 +96,8 @@ networks:
     driver: bridge
 
 #docker volumes
-volumes:
-  mongodb-data:
-  redis-data:
-  mysql-data:
-  rabbitmq-data:
+# volumes:
+#   mongodb-data:
+#   redis-data:
+#   mysql-data:
+#   rabbitmq-data:
