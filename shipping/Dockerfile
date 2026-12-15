@@ -1,4 +1,5 @@
-FROM maven:3.10.2-eclipse-temurin-25 AS builder   #25 maven --> JDK version -- devlopment tools
+FROM maven:3.10.2-eclipse-temurin-25 AS builder   
+#25 maven --> JDK version -- devlopment tools
 WORKDIR /app
 COPY /src ./src
 COPY pom.xml .
