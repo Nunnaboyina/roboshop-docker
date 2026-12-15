@@ -1,7 +1,8 @@
 FROM python:3.14-alpine AS builder
 WORKDIR /app
 COPY requirements.txt ./
-RUN pip install --prefix=/install -r requirements.txt       # as we are implementing in multistage, we need a specfic directory to install dependencies 
+RUN pip install --prefix=/install -r requirements.txt   
+# as we are implementing in multistage, we need a specfic directory to install dependencies 
 
 
 
