@@ -3,6 +3,9 @@ WORKDIR /app
 COPY package.json *.js ./
 RUN npm install
 
+
+
+
 FROM node:24.23.0-alpine3.24
 EXPOSE 8080
 WORKDIR /app
