@@ -1,4 +1,4 @@
-FROM node:24.23.0-alpine3.24 As builder
+FROM node:24.23.0-alpine3.24 AS builder
 WORKDIR /app
 COPY package.json *.js ./
 RUN npm install
