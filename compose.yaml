@@ -9,6 +9,8 @@ services:
     image: bhavyajoindevops/catalogue:1.0.0
     build: ./Catalogue
     container_name: catalogue
+    environment:
+      MONGO_URL: mongodb://mongodb:27017/catalogue
     depends_on: #list of services it is depending on 
       - mongodb
   redis:
